@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `wrangler dev`. .dev.vars is git-ignored.
+# Never commit real values.
+TELEGRAM_BOT_TOKEN=123456:replace-me
+TELEGRAM_WEBHOOK_SECRET=replace-with-random-string

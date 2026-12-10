@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-assistant-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+
+  // Workers AI binding: available in code as env.AI
+  "ai": {
+    "binding": "AI"
+  },
+
+  // Non-secret configuration. Secrets are set with `wrangler secret put`:
+  //   TELEGRAM_BOT_TOKEN       - bot token from @BotFather
+  //   TELEGRAM_WEBHOOK_SECRET  - random string, checked on every webhook call
+  "vars": {
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "AI_MAX_TOKENS": "1024",
+    // Text-to-image model (FLUX.1 [schnell]); steps: 1..8, default 4
+    "IMAGE_MODEL": "@cf/black-forest-labs/flux-1-schnell",
+    "IMAGE_STEPS": "4"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
